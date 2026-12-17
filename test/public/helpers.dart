@@ -2,7 +2,6 @@
 // `medibook` is replaced with the student's package name by grade.py.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -17,13 +16,13 @@ const String variantPrefix = String.fromEnvironment('PHONE_PREFIX', defaultValue
 const bool variantNewestFirst = bool.fromEnvironment('SORT_DESC');
 
 /// A valid 11-digit phone for this student's variant.
-String validPhone() => (variantPrefix + '98765432109').substring(0, 11);
+String validPhone() => ('${variantPrefix}98765432109').substring(0, 11);
 
 /// A phone that is 11 digits and starts with 01 but uses a DIFFERENT operator prefix.
 String otherPrefixPhone() {
   const all = ['010', '011', '012', '015'];
   final other = all.firstWhere((p) => p != variantPrefix);
-  return (other + '98765432109').substring(0, 11);
+  return ('${other}98765432109').substring(0, 11);
 }
 
 const testEmail = 'student@test.com';
