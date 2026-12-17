@@ -12,9 +12,8 @@ import '../models/appointment.dart';
 import '../variant.dart';
 
 class SqfliteAppointmentStore implements AppointmentStore {
-  SqfliteAppointmentStore({DatabaseFactory? factory, String? path})
-      : _factory = factory ?? databaseFactory,
-        _path = path;
+  SqfliteAppointmentStore({DatabaseFactory? factory, this._path})
+      : _factory = factory ?? databaseFactory;
 
   static const String _dbName = 'medibook.db';
   static const String _table = 'appointments';
