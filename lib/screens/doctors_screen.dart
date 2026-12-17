@@ -45,10 +45,12 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
         _doctors = doctors;
         _isLoading = false;
       });
-    } catch (_) {
+    } catch (e, stackTrace) {
+      debugPrint('fetchDoctors error: $e\n$stackTrace');
       if (!mounted) return;
       setState(() {
-        _error = 'Failed to load doctors. Please check your connection and try again.';
+        _error =
+            'Failed to load doctors. Please check your connection and try again.';
         _isLoading = false;
       });
     }
