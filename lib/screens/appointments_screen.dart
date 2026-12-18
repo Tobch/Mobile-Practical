@@ -27,7 +27,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     super.initState();
     _loadAppointments();
   }
-
+//Calls store.getAll() to load saved bookings already ordered newest-first
   Future<void> _loadAppointments() async {
     final store = ServiceScope.of(context).store;
     final items = await store.getAll();
@@ -62,7 +62,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
         ],
       ),
     );
-
+//confirming calls store.delete(id) and refreshes the list
     if (confirmed != true || appointment.id == null || !mounted) return;
     await store.delete(appointment.id!);
     await _loadAppointments();

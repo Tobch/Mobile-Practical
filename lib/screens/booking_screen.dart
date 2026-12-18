@@ -23,6 +23,7 @@ class BookingScreen extends StatefulWidget {
     required this.city,
   });
 
+//Accepts doctorId , doctorName , and city as public final constructor fields
   final int doctorId;
   final String doctorName;
   final String city;
@@ -84,7 +85,7 @@ class _BookingScreenState extends State<BookingScreen> {
       _timeController.text = formatted;
     });
   }
-
+//validates the form, inserts the Appointment into SQLite,
   Future<void> _confirmBooking() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -109,7 +110,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
       await services.store.insert(appointment);
       if (!mounted) return;
-
+//shows the Booking saved SnackBar, and navigates to AppointmentsScreen .
       messenger.showSnackBar(
         const SnackBar(content: Text('Booking saved')),
       );
